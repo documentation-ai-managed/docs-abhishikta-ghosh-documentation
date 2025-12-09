@@ -1,0 +1,135 @@
+---
+title: Troubleshooting Guide
+description: Solutions to common problems and errors encountered while using the platform.
+---
+
+## Overview
+
+Encounter issues with Abhishikta Ghosh Documentation? This guide provides step-by-step solutions for common problems like slow page loads, editing conflicts, search failures, and performance lags. Follow the relevant section to resolve your issue quickly. Start by checking your browser console for errors using `F12` or `Ctrl+Shift+I`.
+
+<Columns cols={2}>
+  <Card title="Quick Fixes" icon="zap" href="#page-loading">
+    Page loading and browser issues.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#editing-conflicts">
+    Resolve editing and sync problems.
+  </Card>
+  <Card title="Search & Performance" icon="search" href="#search-issues">
+    Fix search and speed concerns.
+  </Card>
+</Columns>
+
+## Page Loading Issues
+
+Slow or failed page loads often stem from network problems, cached data, or browser extensions. Use these steps to diagnose and fix.
+
+<Steps>
+  <Step title="Clear Browser Cache" icon="trash-2">
+    Open developer tools (`F12`), go to Application tab, and clear storage. Refresh the page.
+  </Step>
+  <Step title="Check Network" icon="wifi">
+    Ensure your connection exceeds `10Mbps`. Test with `ping docs.abhishiktaghosh.com`.
+  </Step>
+  <Step title="Disable Extensions" icon="plug">
+    Turn off ad blockers or VPNs temporarily.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  If pages load in `<5s` normally, the issue is likely cache-related.
+</Callout>
+
+<Tabs>
+  <Tab title="Chrome" icon="chrome">
+    Type `chrome://net-internals/#dns` and clear host cache.
+  </Tab>
+  <Tab title="Firefox" icon="firefox">
+    Go to `about:preferences#privacy` and clear data.
+  </Tab>
+</Tabs>
+
+## Editing Conflicts
+
+Conflicts arise during simultaneous edits or poor merges. The platform uses optimistic locking to prevent data loss.
+
+<Steps>
+  <Step title="Refresh and Retry" icon="refresh-cw">
+    Pull latest changes via the sync button.
+  </Step>
+  <Step title="Resolve Manually" icon="edit-3">
+    Compare versions in the editor diff view.
+  </Step>
+  <Step title="Force Sync" icon="upload">
+    Use the admin panel to override if needed.
+  </Step>
+</Steps>
+
+For advanced users, check config:
+
+<CodeGroup tabs="YAML,JSON">
+  ```yaml
+  editing:
+    lock-timeout: 300s
+    auto-merge: true
+  ```
+  ```json
+  {
+    "editing": {
+      "lockTimeout": 300000,
+      "autoMerge": true
+    }
+  }
+  ```
+</CodeGroup>
+
+## Search Functionality Problems
+
+Search fails due to indexing delays or query syntax errors.
+
+| Issue | Symptom | Quick Fix |
+|-------|---------|-----------|
+| No results | Empty list | Wait 5min for reindex or trigger manual index |
+| Slow search | `>2s` delay | Clear `localStorage.searchCache` in console |
+| Irrelevant results | Wrong matches | Use quotes: `"exact phrase"` |
+
+<Expandable title="Advanced Indexing" default-open="false">
+  Run this in console:
+  ```javascript
+  window.reindexAllPages().then(() => console.log('Reindexed'));
+  ```
+</Expandable>
+
+## Performance Optimization Tips
+
+Optimize for smoother experience:
+
+<Callout kind="alert">
+  Avoid opening `>50` tabs simultaneously.
+</Callout>
+
+- Enable hardware acceleration in browser settings.
+- Use the lightweight editor mode for large docs.
+- Purge unused assets via admin dashboard.
+
+```javascript
+// Console command to profile performance
+console.profile('doc-render');
+loadPage('/docs/guide');
+console.profileEnd();
+```
+
+Follow these steps for ongoing monitoring:
+
+<Steps>
+  <Step title="Monitor Usage" icon="bar-chart-3">
+    Check dashboard analytics for high-load pages.
+  </Step>
+  <Step title="Lazy Load Images" icon="image">
+    Enable in project settings.
+  </Step>
+  <Step title="Update Browser" icon="arrow-up-circle">
+    Use latest Chrome or Firefox version.
+  </Step>
+</Steps>
+
+If issues persist, capture a HAR file from network tab and contact support.

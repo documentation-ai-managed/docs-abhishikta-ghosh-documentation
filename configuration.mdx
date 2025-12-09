@@ -1,0 +1,152 @@
+---
+title: Configuring Your Space
+description: Learn how to customize and configure your documentation space to fit your needs.
+---
+
+## Overview
+
+Customize your Abhishikta Ghosh Documentation space by setting brand colors, managing user permissions, integrating version control, and implementing backups. These configurations ensure your documentation aligns with your brand identity using the default brand color `#3B82F6` and scales securely as your project grows.
+
+<Columns cols={2}>
+  <Card title="Brand & Themes" icon="palette" href="#brand-themes">
+    Apply custom colors and themes to match your branding.
+  </Card>
+  <Card title="User Permissions" icon="users" href="#permissions">
+    Control access levels for team members.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Integrate Git for collaborative editing.
+  </Card>
+  <Card title="Backup & Recovery" icon="database-backup" href="#backup">
+    Protect your content with automated backups.
+  </Card>
+</Columns>
+
+## Brand Colors and Themes
+
+Set your space's visual identity starting with the brand color `#3B82F6`. Update the theme configuration file to apply colors across headers, buttons, and links.
+
+<Steps>
+  <Step title="Locate Config File" icon="file">
+    Navigate to your space's root directory and open `theme.json`.
+  </Step>
+  <Step title="Update Colors" icon="edit-3">
+    Modify the `brandColor` field and save changes.
+  </Step>
+  <Step title="Apply Changes" icon="refresh-cw">
+    Restart your documentation server to preview updates.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON,CSS">
+```json
+{
+  "brandColor": "#3B82F6",
+  "primaryText": "#1E293B",
+  "background": "#FFFFFF"
+}
+```
+
+```css
+:root {
+  --brand-color: #3B82F6;
+  --primary-text: #1E293B;
+}
+
+button {
+  background-color: var(--brand-color);
+}
+```
+</CodeGroup>
+
+<Callout kind="tip">
+  Test color contrast using tools like WebAIM Contrast Checker to ensure accessibility.
+</Callout>
+
+## User Permissions and Access
+
+Define roles to manage who can edit, view, or administer your documentation. Use the permissions panel to assign levels.
+
+| Role       | View | Edit | Admin | Description                          |
+|------------|------|------|-------|--------------------------------------|
+| Guest      | Yes  | No   | No    | Read-only access to public pages.    |
+| Editor     | Yes  | Yes  | No    | Modify content and add pages.        |
+| Admin      | Yes  | Yes  | Yes   | Full control including user management. |
+
+<Tabs>
+  <Tab title="Add Editor" icon="user-plus">
+    1. Go to Settings > Users.
+    2. Enter email: `user@example.com`.
+    3. Select "Editor" role and confirm.
+  </Tab>
+  <Tab title="Revoke Access" icon="user-x">
+    Select user > Change role to "Guest" > Save.
+  </Tab>
+</Tabs>
+
+## Version Control Basics
+
+Connect your space to GitHub for version history and team collaboration. This tracks changes and enables pull requests.
+
+<Steps>
+  <Step title="Link Repository" icon="link">
+    In Settings > Version Control, paste your repo URL: `https://github.com/abhishiktaghosh/docs`.
+  </Step>
+  <Step title="Commit Changes" icon="git-commit">
+    Edit a page and commit with message: "Update configuration guide".
+  </Step>
+  <Step title="Pull Updates" icon="git-pull-request">
+    Run `git pull origin main` to sync latest changes.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Bash,PowerShell">
+```bash
+git add .
+git commit -m "Configure brand color #3B82F6"
+git push origin main
+```
+
+```powershell
+git add .
+git commit -m "Configure brand color #3B82F6"
+git push origin main
+```
+</CodeGroup>
+
+## Backup and Recovery
+
+Automate backups to prevent data loss. Schedule daily exports and test recovery periodically.
+
+<Expandable title="Backup Process" default-open="true">
+
+```mermaid
+graph LR
+    A[Start Backup] --> B[Export MDX Files]
+    B --> C[Upload to S3]
+    C --> D[Verify Integrity]
+    D --> E[End]
+```
+
+Run this command weekly:
+
+````bash
+docs export --backup --output=backup-`date +%Y%m%d`.zip
+````
+
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Recovery Steps">
+    1. Download latest backup.
+    2. Unzip to `/docs`.
+    3. Run `docs restore`.
+  </Expandable>
+  <Expandable title="Advanced: Custom Schedules">
+    Use cron jobs: `0 2 * * * docs backup`.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="alert">
+  Always verify backups by restoring to a test environment before relying on them in production.
+</Callout>

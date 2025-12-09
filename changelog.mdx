@@ -1,0 +1,148 @@
+---
+title: Changelog
+description: History of updates and improvements to the Abhishikta Ghosh Documentation platform.
+---
+
+## Recent Releases
+
+Track all changes to Abhishikta Ghosh Documentation here. You find detailed release notes, new features, bug fixes, and improvements below. Use the version tags to navigate quickly.
+
+<Columns cols={3}>
+  <Card title="Latest" icon="zap" href="#v1-2-0">
+    v1.2.0 - Enhanced components
+  </Card>
+  <Card title="Previous" icon="package" href="#v1-1-0">
+    v1.1.0 - Performance boosts
+  </Card>
+  <Card title="Initial" icon="rocket" href="#v1-0-0">
+    v1.0.0 - Core launch
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub releases to get notified of new versions automatically.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added `<Tabs>` and `<Columns>` components for better layout options
+- Introduced `<Video>` support for embedded tutorials
+- Enhanced Mermaid diagram rendering with safer parsing
+
+## Improvements
+
+- Optimized MDX parsing speed by `>30%`
+- Better escaping for special characters like `{` and `<`
+
+## Bug Fixes
+
+- Fixed nested code block rendering issues
+- Resolved heading hierarchy warnings in validation
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Full support for `<Steps>` and `<CodeGroup>` components
+- Added `<ParamField>` and `<ResponseField>` for API docs
+
+## Improvements
+
+- Reduced bundle size by removing unused icons
+- Improved accessibility with better alt text handling
+
+<CodeGroup tabs="Before,After">
+  ```jsx
+  // Before: Manual tables
+  | Param | Type |
+  |-------|------|
+  | id    | string |
+  ```
+  ```jsx
+  // After: Structured components
+  <ParamField path="id" param-type="string" required="true">
+    Unique ID.
+  </ParamField>
+  ```
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX rendering engine with YAML frontmatter support
+- Basic components: `<Callout>`, `<Card>`, `<Image>`
+- Integrated Lucide icons library
+
+## Breaking Changes
+
+- Removed legacy H1 support; always start with H2
+
+## Initial Setup
+
+Run this to get started:
+
+```bash
+npm install abhishikta-ghosh-docs
+```
+
+</Update>
+
+## How to Stay Updated
+
+Follow these steps to integrate changelog checks into your workflow.
+
+<Steps>
+  <Step title="Subscribe" icon="bell">
+    Visit the [GitHub releases page](https://github.com/abhishiktaghosh/docs/releases) and click "Watch".
+  </Step>
+  <Step title="Validate Updates" icon="check-circle">
+    After updating, run your MDX linter:
+
+    ```bash
+    npx mdx-validate changelog.mdx
+    ```
+  </Step>
+  <Step title="Test Components" icon="play">
+    Preview changes in your dev server.
+  </Step>
+</Steps>
+
+## Upcoming Changes
+
+View planned features and get early access.
+
+<ExpandableGroup>
+  <Expandable title="v1.3.0 Preview" default-open="false">
+
+    - `<Request>` and `<Response>` components for API docs
+    - Real-time collaboration editing
+    - Custom brand color support (`#3B82F6`)
+
+  </Expandable>
+  <Expandable title="Breaking Changes Ahead">
+
+    - Stricter JSX attribute validation
+    - Mandatory `alt` on all `<Image>` components
+
+  </Expandable>
+</ExpandableGroup>
+
+<Tabs>
+  <Tab title="Feature Summary" icon="star">
+    Core enhancements focus on developer experience with new layout tools.
+  </Tab>
+  <Tab title="Bug Fix Details" icon="bug">
+    Addressed parsing errors from unescaped `{` and `<` characters.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Report issues or suggest features on GitHub. You contribute by forking and submitting PRs.
+</Callout>

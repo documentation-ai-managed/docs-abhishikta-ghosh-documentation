@@ -1,0 +1,150 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers to help you get the most out of the platform.
+---
+
+## Troubleshooting Common Issues
+
+Encountering problems? Follow these steps to resolve the most frequent issues quickly.
+
+<Steps>
+  <Step title="Check Your Configuration" icon="settings">
+    Verify your `config.yaml` file contains the correct `{siteUrl}` and `{apiKey}`.
+
+    ```yaml
+    siteUrl: https://docs.abhishiktaghosh.com
+    apiKey: your_api_key_here
+    ```
+  </Step>
+  <Step title="Clear Cache and Rebuild" icon="refresh-cw">
+    Run the rebuild command to ensure fresh content.
+
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm run build
+      ```
+      ```bash
+      yarn build
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Inspect Browser Console" icon="bug">
+    Open developer tools and check for JavaScript errors. Look for messages like `Failed to fetch {endpoint}`.
+  </Step>
+  <Step title="Contact Support" icon="mail">
+    If issues persist, gather logs and submit a ticket.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Most issues stem from outdated dependencies. Always run `npm update` before troubleshooting.
+</Callout>
+
+## Best Practices for Documentation
+
+Follow these guidelines to create high-quality, maintainable docs.
+
+<Tabs>
+  <Tab title="Writing Content" icon="edit-3">
+    Use active voice and short sentences. Structure pages with H2 headings first, followed by H3 and H4.
+
+    - Define terms on first use, like MDX (Markdown + JSX).
+    - Escape special characters: Wrap `{variables}` and `<tags>` in backticks.
+
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/white?text=Writing+Best+Practices"
+      alt="Best practices for writing documentation"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Organizing Pages" icon="folder">
+    Group related topics under H2 sections. Use frontmatter for titles and descriptions.
+
+    | Organization Tip | Benefit |
+    | ---------------- | ------- |
+    | Start with H2    | Proper hierarchy |
+    | Use 5-8 components | Engaging layout |
+    | Self-contained pages | Easy navigation |
+  </Tab>
+  <Tab title="Version Control" icon="git-branch">
+    Commit changes frequently with semantic messages like `feat: add FAQ page`.
+  </Tab>
+</Tabs>
+
+## Integrating with Other Tools
+
+Connect your documentation to external services seamlessly.
+
+<CodeGroup tabs="GitHub Actions,Vercel">
+  ```yaml
+  # .github/workflows/deploy.yml
+  name: Deploy Docs
+  on: [push]
+  jobs:
+    deploy:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - run: npm ci
+        - run: npm run build
+        - name: Deploy to AGDocs
+          run: npx @abhishikta/docs deploy --token ${{ secrets.AGDOCS_TOKEN }}
+  ```
+  ```javascript
+  // vercel.json
+  {
+    "builds": [{ "src": "package.json", "use": "@now/static-build" }],
+    "routes": [
+      { "src": "/(.*)", "dest": "/docs/$1" }
+    ]
+  }
+  ```
+</CodeGroup>
+
+<ParamField path="token" param-type="string" required="true">
+  Your AGDocs authentication token from dashboard settings.
+</ParamField>
+
+```mermaid
+graph TD
+    A[Your Repo] --> B[Build]
+    B --> C[AGDocs API]
+    C --> D[Live Docs]
+```
+
+## Support and Community Resources
+
+Get help when you need it.
+
+<Columns cols={2}>
+  <Card title="Community Discord" icon="message-circle" href="https://discord.gg/abhishikta" target="_blank">
+    Join 500+ users discussing tips and features.
+  </Card>
+  <Card title="GitHub Discussions" icon="github" href="https://github.com/abhishiktaghosh/docs/discussions">
+    Ask questions and share feedback.
+  </Card>
+  <Card title="Documentation Templates" icon="file-text" href="/docs/templates">
+    Ready-to-use MDX starters.
+  </Card>
+  <Card title="Submit Feature Request" icon="plus-circle" href="https://github.com/abhishiktaghosh/docs/issues/new?template=feature_request.md">
+    Help shape the platform.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+  <Expandable title="How do I customize the brand color?" default-open="true">
+    Edit your `theme.config.js` file:
+
+    ```javascript
+    export default {
+      brandColor: '#3B82F6',
+    };
+    ```
+
+    Rebuild your site to apply changes.
+  </Expandable>
+  <Expandable title="What if my MDX doesn't parse?">
+    Common causes include unescaped `{` or `<` in prose. Always wrap them like `{variable}`. Check the parsing rules in your setup guide.
+  </Expandable>
+</ExpandableGroup>

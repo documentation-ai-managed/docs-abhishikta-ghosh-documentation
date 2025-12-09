@@ -1,0 +1,142 @@
+---
+title: Core Features
+description: Explore the essential capabilities of the platform for documentation management.
+---
+
+## Overview
+
+Abhishikta Ghosh Documentation provides powerful tools to manage your project docs efficiently. You organize content into hierarchical pages, collaborate with teams, search instantly, and share or export with ease. These core features help you maintain professional documentation spaces.
+
+<Columns cols={2}>
+  <Card title="Page Hierarchy" icon="layout" href="#">
+    Build nested structures for intuitive navigation.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#">
+    Edit, review, and merge changes seamlessly.
+  </Card>
+  <Card title="Smart Search" icon="search" href="#">
+    Find content across your entire docs site.
+  </Card>
+  <Card title="Export Options" icon="download" href="#">
+    Generate PDFs, HTML, or share live links.
+  </Card>
+</Columns>
+
+## Page Organization and Hierarchy
+
+You create a clear structure using folders and nested pages. Start with a root index, then add subpages via the sidebar editor. Define hierarchy in a `sidebar.json` file for custom navigation.
+
+```json
+{
+  "docs": [
+    {
+      "type": "category",
+      "label": "Guides",
+      "items": [
+        "quickstart",
+        {
+          "type": "category",
+          "label": "Advanced",
+          "items": ["api-reference", "deployment"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+<Callout kind="tip">
+  Use categories to group related pages. Limit nesting to three levels for better usability.
+</Callout>
+
+```mermaid
+graph TD
+    A[Root Index] --> B[Guides]
+    B --> C[Quickstart]
+    B --> D[Advanced]
+    D --> E[API Reference]
+    D --> F[Deployment]
+```
+
+## Collaboration Tools
+
+Invite team members to co-edit docs. You review changes with version history and merge conflicts resolve automatically.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Connect your repo for pull requests and CI/CD workflows.
+    
+    <Steps>
+      <Step title="Connect Repo" icon="link">
+        Go to Settings > Integrations > GitHub.
+      </Step>
+      <Step title="Sync Changes">
+        Push edits; they auto-deploy on merge.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Internal Teams" icon="users">
+    Share edit access without external repos.
+    
+    ```javascript
+    // Assign roles via API
+    await fetch('/api/teams/invite', {
+      method: 'POST',
+      body: JSON.stringify({
+        email: 'team@company.com',
+        role: 'editor'
+      })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Search and Indexing
+
+Enable full-text search across all pages. You configure custom indexes for faster results.
+
+<CodeGroup tabs="Basic,Advanced">
+  ```yaml
+  # config.yaml
+  search:
+    enable: true
+  ```
+  ```yaml
+  # config.yaml
+  search:
+    enable: true
+    providers:
+      - algolia:
+          appId: 'your-app-id'
+          apiKey: 'search-only-key'
+  ```
+</CodeGroup>
+
+Search supports fuzzy matching, so `deployent` finds `deployment`.
+
+## Export and Sharing Options
+
+Share live previews or export static sites. You generate PDFs for offline use.
+
+| Format | Use Case | Command |
+|--------|----------|---------|
+| HTML   | Web hosting | `npm run build` |
+| PDF    | Print/printable | `npm run export:pdf` |
+| Markdown | Git repos | `npm run export:md` |
+
+<Expandable title="Advanced Export Settings" default-open="false">
+  Customize via `export.config.js`:
+  
+  ```javascript
+  module.exports = {
+    formats: ['html', 'pdf'],
+    pdf: {
+      theme: 'default'
+    }
+  };
+  ```
+</Expandable>
+
+<Callout kind="success">
+  Exports update automatically on publish for always-current docs.
+</Callout>

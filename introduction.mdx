@@ -1,0 +1,104 @@
+---
+title: Welcome to Abhishikta Ghosh Documentation
+description: An overview of the documentation platform designed for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Welcome to Abhishikta Ghosh Documentation, your centralized platform for creating, organizing, and maintaining project documentation. You build comprehensive guides, API references, and tutorials with an intuitive MDX-based editor that supports rich components like interactive tabs, steps, and code examples. Customize your space with brand colors such as `#3B82F6` and streamline collaboration across teams.
+
+<Columns cols={3}>
+  <Card title="Intuitive Editor" icon="edit-3" href="/docs/editor">
+    Write in MDX with live previews and auto-formatting.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versions">
+    Track changes with Git integration and rollback features.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="/docs/search">
+    Full-text search and sidebar navigation for quick access.
+  </Card>
+</Columns>
+
+## Key Benefits
+
+You gain efficiency through structured workflows and visual components that make documentation engaging.
+
+<Callout kind="tip">
+  Start small: Create your first page in under 5 minutes using the quick-start template.
+</Callout>
+
+| Benefit | Description |
+|---------|-------------|
+| **Scalability** | Handle docs from single projects to enterprise suites. |
+| **Collaboration** | Real-time editing and comments for teams. |
+| **Customization** | Tailor themes, icons, and layouts to match your brand. |
+| **Performance** | Fast rendering with optimized static generation. |
+
+## Getting Oriented with the Interface
+
+Follow these steps to navigate and set up your documentation space.
+
+<Steps>
+  <Step title="Create Your Space" icon="plus">
+    Sign in and select "New Documentation Site". Enter your project name like "Abhishikta Ghosh Docs".
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Use the sidebar to create `introduction.mdx` or other files. Preview changes instantly.
+  </Step>
+  <Step title="Customize Theme" icon="palette">
+    Go to Settings > Branding and set your primary color to `#3B82F6`.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Deploy with one click for a live, shareable site.
+  </Step>
+</Steps>
+
+## Brand Customization Options
+
+Tailor the platform to reflect your identity using simple configuration.
+
+<Tabs>
+  <Tab title="Theme Colors" icon="palette">
+    Edit your `theme.json` file to apply custom palettes.
+
+    <CodeGroup tabs="JSON,TypeScript">
+```json
+{
+  "primary": "#3B82F6",
+  "secondary": "#1E40AF",
+  "accent": "#60A5FA"
+}
+```
+```typescript
+const theme = {
+  primary: '#3B82F6',
+  secondary: '#1E40AF',
+  accent: '#60A5FA'
+};
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Icons & Logos" icon="image">
+    Upload custom icons via the dashboard.
+
+    <Expandable title="Advanced Icon Configuration" default-open="false">
+      Use Lucide icons like `edit-3` or upload SVGs. Reference them in MDX as `icon="palette"`.
+    </Expandable>
+  </Tab>
+  <Tab title="Sidebar Navigation" icon="menu">
+    Define your structure in `nav.json`.
+
+````json
+{
+  "items": [
+    { "title": "Introduction", "href": "/introduction" },
+    { "title": "API Reference", "href": "/api" }
+  ]
+}
+````
+  </Tab>
+</Tabs>
+
+<Callout kind="success">
+  Your documentation is now ready! Explore advanced features like API components and Mermaid diagrams in the full guide.
+</Callout>

@@ -1,0 +1,146 @@
+---
+title: Quickstart Guide
+description: Step-by-step instructions to set up your documentation space and create your first project.
+---
+
+## Overview
+
+Get started with Abhishikta Ghosh Documentation in minutes. Follow these steps to create your documentation space, add pages, navigate the interface, and import content. No prior setup required.
+
+<Callout kind="tip">
+
+Prepare your project details: choose a name like `my-project-docs` and note your brand color, such as `#3B82F6`.
+
+</Callout>
+
+## Create a New Documentation Space
+
+Use the dashboard to set up your space.
+
+<Steps>
+  <Step title="Sign In" icon="log-in">
+    Visit the [dashboard](https://docs.abhishiktaghosh.com) and click **Sign In**. Use your GitHub, Google, or email account.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click **New Space**. Enter a name, select your brand color (`#3B82F6`), and choose visibility (public or private).
+  </Step>
+  <Step title="Configure" icon="settings">
+    Set up integrations like GitHub for version control. Review settings and click **Create Space**.
+  </Step>
+</Steps>
+
+## Add Your First Page
+
+Create content using MDX for rich documentation.
+
+<Tabs>
+  <Tab title="MDX Page" icon="file-text">
+    Start with frontmatter for metadata.
+
+    <CodeGroup tabs="MDX">
+      ```mdx
+      ---
+      title: My First Page
+      description: Welcome to my docs.
+      ---
+      
+      ## Hello World
+      
+      This is your first MDX page.
+      ```
+    </CodeGroup>
+
+    Save as `index.mdx` in your space root.
+  </Tab>
+  <Tab title="Markdown Page" icon="markdown">
+    For simple docs, use standard Markdown.
+
+    ```markdown
+    # My Markdown Page
+    
+    - List item 1
+    - List item 2
+    
+    `Inline code` works here.
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+
+MDX supports components like `<Callout>` for enhanced formatting. See the [component guide](/docs/components) for details.
+
+</Callout>
+
+## Basic Navigation and Editing
+
+Master the interface quickly.
+
+<Columns cols={2}>
+  <Card title="Navigation" icon="menu" href="/docs/navigation">
+    Use the sidebar for pages, search with `<kbd>Ctrl</kbd>+<kbd>K</kbd>, and preview changes live.
+  </Card>
+  <Card title="Editing" icon="edit-3" href="/docs/editing">
+    Edit in visual or code mode. Use version history to revert changes.
+  </Card>
+  <Card title="Preview" icon="eye" href="/docs/preview">
+    Real-time previews ensure accurate rendering.
+  </Card>
+  <Card title="Publish" icon="globe" href="/docs/publish">
+    One-click deploy to a custom domain.
+  </Card>
+</Columns>
+
+## Import Existing Content
+
+Bring in your docs from other sources.
+
+<Tabs>
+  <Tab title="GitHub Repo" icon="github">
+    <Steps>
+      <Step title="Connect">
+        Link your repo in space settings.
+      </Step>
+      <Step title="Sync">
+        Click **Import All** to pull Markdown/MDX files.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Google Docs" icon="file-text">
+    Export as Markdown, then upload via drag-and-drop.
+  </Tab>
+  <Tab title="ZIP Archive" icon="package">
+    Compress your docs folder and import directly.
+  </Tab>
+</Tabs>
+
+<Expandable title="Troubleshooting Imports" default-open="false">
+
+If files fail to import, check file extensions (`.mdx`, `.md`) and ensure no invalid YAML in frontmatter.
+
+Common fix:
+
+```bash
+# Validate YAML frontmatter
+npx yaml-lint frontmatter.yml
+```
+
+</Expandable>
+
+## Next Steps
+
+Explore advanced features:
+
+<Columns cols={3}>
+  <Card title="Custom Components" icon="code" href="/docs/components">
+    Build interactive docs with Steps, Tabs, and more.
+  </Card>
+  <Card title="SEO & Analytics" icon="trending-up" href="/docs/seo">
+    Optimize for search and track usage.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="/docs/teams">
+    Invite members and manage permissions.
+  </Card>
+</Columns>
+
+Your documentation space is ready. Start building!
